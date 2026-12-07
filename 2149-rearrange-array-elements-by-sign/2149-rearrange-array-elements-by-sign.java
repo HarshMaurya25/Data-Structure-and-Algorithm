@@ -1,20 +1,22 @@
 class Solution {
     public int[] rearrangeArray(int[] nums) {
-        int[] ans = new int[nums.length];
+        int n = nums.length;
 
-        int even = 0;
-        int odd = 0;
+        int[] answer = new int[n];
 
-        for (int num: nums){
-            if (num >= 0){
-                ans[even * 2] = num;
-                even++;
-            }else{
-                ans[odd * 2 + 1] = num;
-                odd++;
+        int pos = 0;
+        int neg = 1;
+
+        for (int i = 0; i < n; i++) {
+            if (nums[i] > 0) {
+                answer[pos] = nums[i];
+                pos += 2;
+            } else {
+                answer[neg] = nums[i];
+                neg += 2;
             }
         }
 
-        return ans;
+        return answer;
     }
 }
