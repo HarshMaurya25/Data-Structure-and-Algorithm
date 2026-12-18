@@ -18,13 +18,21 @@ func smaller(a , b int, equal bool) bool {
 
 func helper(nums []int , def func(a , b int, e bool) bool) int64{
     stack := make([][]int, 0)
+    stack2 := make([][]int, 0)
     arr := make([]int , len(nums))
     arr2 := make([]int , len(nums))
 
 
     for idx , num := range nums {
+        n := len(nums) - idx - 1
+        num2 := nums[n]
+
         for len(stack) != 0 && def(num, stack[len(stack) - 1][0], true){
             stack = stack[:len(stack) - 1]
+        }
+
+        for len(stack2) != 0 && def(num2, stack2[len(stack2) - 1][0], false){
+            stack2 = stack2[:len(stack2) - 1]
         }
 
         if len(stack) != 0 {
@@ -33,22 +41,14 @@ func helper(nums []int , def func(a , b int, e bool) bool) int64{
             arr[idx] = -1
         }
 
-        stack = append(stack, []int {num, idx})
-    }
-    stack = make([][]int, 0)
-
-    for idx , num := range slices.Backward(nums) {
-        for len(stack) != 0 && def(num, stack[len(stack) - 1][0], false){
-            stack = stack[:len(stack) - 1]
-        }
-
-        if len(stack) != 0 {
-            arr2[idx] = stack[len(stack) - 1][1]
+        if len(stack2) != 0 {
+            arr2[n] = stack2[len(stack2) - 1][1]
         }else{
-            arr2[idx] = len(nums)
+            arr2[n] = len(nums)
         }
 
         stack = append(stack, []int {num, idx})
+        stack2 = append(stack2, []int {num2, n})
     }
 
     var ans int64
